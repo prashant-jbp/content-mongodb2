@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>oprator.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<p>Perfect 👍 You want a <strong>full guide of MongoDB operators</strong> with <strong>examples and comments</strong>.
+Let’s break it into main categories:</p>
+<hr>
+<h1 id="%F0%9F%9F%A2-mongodb-operators-with-examples">🟢 MongoDB Operators with Examples</h1>
+<p>We’ll assume we’re working on a <strong><code>students</code> collection</strong> with sample data:</p>
+<pre class="hljs"><code><div>db.students.insertMany([
+  { <span class="hljs-attr">name</span>: <span class="hljs-string">"Alice"</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">22</span>, <span class="hljs-attr">course</span>: <span class="hljs-string">"Math"</span>, <span class="hljs-attr">marks</span>: <span class="hljs-number">85</span>, <span class="hljs-attr">city</span>: <span class="hljs-string">"Delhi"</span> },
+  { <span class="hljs-attr">name</span>: <span class="hljs-string">"Bob"</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">24</span>, <span class="hljs-attr">course</span>: <span class="hljs-string">"Science"</span>, <span class="hljs-attr">marks</span>: <span class="hljs-number">75</span>, <span class="hljs-attr">city</span>: <span class="hljs-string">"Mumbai"</span> },
+  { <span class="hljs-attr">name</span>: <span class="hljs-string">"Charlie"</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">21</span>, <span class="hljs-attr">course</span>: <span class="hljs-string">"History"</span>, <span class="hljs-attr">marks</span>: <span class="hljs-number">65</span>, <span class="hljs-attr">city</span>: <span class="hljs-string">"Delhi"</span> },
+  { <span class="hljs-attr">name</span>: <span class="hljs-string">"David"</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">27</span>, <span class="hljs-attr">course</span>: <span class="hljs-string">"Math"</span>, <span class="hljs-attr">marks</span>: <span class="hljs-number">90</span>, <span class="hljs-attr">city</span>: <span class="hljs-string">"Kolkata"</span> }
+])
+</div></code></pre>
+<hr>
+<h2 id="1%EF%B8%8F%E2%83%A3-comparison-operators">1️⃣ <strong>Comparison Operators</strong></h2>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$eq</code></td>
+<td>Equal to</td>
+<td><code>db.students.find({ age: { $eq: 22 } })</code> → Finds students with age = 22</td>
+</tr>
+<tr>
+<td><code>$ne</code></td>
+<td>Not equal</td>
+<td><code>db.students.find({ city: { $ne: &quot;Delhi&quot; } })</code></td>
+</tr>
+<tr>
+<td><code>$gt</code></td>
+<td>Greater than</td>
+<td><code>db.students.find({ marks: { $gt: 80 } })</code></td>
+</tr>
+<tr>
+<td><code>$gte</code></td>
+<td>Greater than or equal</td>
+<td><code>db.students.find({ age: { $gte: 24 } })</code></td>
+</tr>
+<tr>
+<td><code>$lt</code></td>
+<td>Less than</td>
+<td><code>db.students.find({ marks: { $lt: 70 } })</code></td>
+</tr>
+<tr>
+<td><code>$lte</code></td>
+<td>Less than or equal</td>
+<td><code>db.students.find({ marks: { $lte: 75 } })</code></td>
+</tr>
+<tr>
+<td><code>$in</code></td>
+<td>Matches any in list</td>
+<td><code>db.students.find({ course: { $in: [&quot;Math&quot;, &quot;Science&quot;] } })</code></td>
+</tr>
+<tr>
+<td><code>$nin</code></td>
+<td>Not in list</td>
+<td><code>db.students.find({ course: { $nin: [&quot;History&quot;] } })</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="2%EF%B8%8F%E2%83%A3-logical-operators">2️⃣ <strong>Logical Operators</strong></h2>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$and</code></td>
+<td>All conditions must match</td>
+<td><code>db.students.find({ $and: [ { age: { $gt: 20 } }, { city: &quot;Delhi&quot; } ] })</code></td>
+</tr>
+<tr>
+<td><code>$or</code></td>
+<td>At least one condition matches</td>
+<td><code>db.students.find({ $or: [ { age: 22 }, { marks: { $gt: 85 } } ] })</code></td>
+</tr>
+<tr>
+<td><code>$not</code></td>
+<td>Negates a condition</td>
+<td><code>db.students.find({ age: { $not: { $gt: 25 } } })</code> (age NOT &gt; 25)</td>
+</tr>
+<tr>
+<td><code>$nor</code></td>
+<td>None of the conditions</td>
+<td><code>db.students.find({ $nor: [ { city: &quot;Delhi&quot; }, { age: { $lt: 23 } } ] })</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="3%EF%B8%8F%E2%83%A3-element-operators">3️⃣ <strong>Element Operators</strong></h2>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$exists</code></td>
+<td>Checks if field exists</td>
+<td><code>db.students.find({ marks: { $exists: true } })</code></td>
+</tr>
+<tr>
+<td><code>$type</code></td>
+<td>Matches field type</td>
+<td><code>db.students.find({ age: { $type: &quot;int&quot; } })</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="4%EF%B8%8F%E2%83%A3-evaluation-operators">4️⃣ <strong>Evaluation Operators</strong></h2>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$regex</code></td>
+<td>Pattern match</td>
+<td><code>db.students.find({ name: { $regex: &quot;^A&quot; } })</code> → names starting with A</td>
+</tr>
+<tr>
+<td><code>$expr</code></td>
+<td>Use aggregation expressions</td>
+<td><code>db.students.find({ $expr: { $gt: [&quot;$marks&quot;, 80] } })</code></td>
+</tr>
+<tr>
+<td><code>$mod</code></td>
+<td>Modulo condition</td>
+<td><code>db.students.find({ age: { $mod: [2, 0] } })</code> → even ages</td>
+</tr>
+<tr>
+<td><code>$text</code></td>
+<td>Full-text search</td>
+<td>After index: <code>db.students.createIndex({ name: &quot;text&quot; })</code> then <code>db.students.find({ $text: { $search: &quot;Alice&quot; } })</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="5%EF%B8%8F%E2%83%A3-array-operators">5️⃣ <strong>Array Operators</strong></h2>
+<p>Let’s add an array field:</p>
+<pre class="hljs"><code><div>db.students.updateOne({ <span class="hljs-attr">name</span>: <span class="hljs-string">"Alice"</span> }, { <span class="hljs-attr">$set</span>: { <span class="hljs-attr">hobbies</span>: [<span class="hljs-string">"reading"</span>, <span class="hljs-string">"music"</span>] } })
+</div></code></pre>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$all</code></td>
+<td>Matches all values</td>
+<td><code>db.students.find({ hobbies: { $all: [&quot;reading&quot;, &quot;music&quot;] } })</code></td>
+</tr>
+<tr>
+<td><code>$size</code></td>
+<td>Matches array length</td>
+<td><code>db.students.find({ hobbies: { $size: 2 } })</code></td>
+</tr>
+<tr>
+<td><code>$elemMatch</code></td>
+<td>Matches element in array</td>
+<td><code>db.students.find({ hobbies: { $elemMatch: { $eq: &quot;music&quot; } } })</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="6%EF%B8%8F%E2%83%A3-update-operators">6️⃣ <strong>Update Operators</strong></h2>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$set</code></td>
+<td>Set field value</td>
+<td><code>db.students.updateOne({ name: &quot;Bob&quot; }, { $set: { city: &quot;Pune&quot; } })</code></td>
+</tr>
+<tr>
+<td><code>$unset</code></td>
+<td>Remove field</td>
+<td><code>db.students.updateOne({ name: &quot;Charlie&quot; }, { $unset: { marks: &quot;&quot; } })</code></td>
+</tr>
+<tr>
+<td><code>$inc</code></td>
+<td>Increment field</td>
+<td><code>db.students.updateOne({ name: &quot;David&quot; }, { $inc: { marks: 5 } })</code></td>
+</tr>
+<tr>
+<td><code>$mul</code></td>
+<td>Multiply value</td>
+<td><code>db.students.updateOne({ name: &quot;Alice&quot; }, { $mul: { marks: 2 } })</code></td>
+</tr>
+<tr>
+<td><code>$rename</code></td>
+<td>Rename field</td>
+<td><code>db.students.updateOne({}, { $rename: { &quot;city&quot;: &quot;location&quot; } })</code></td>
+</tr>
+<tr>
+<td><code>$min</code></td>
+<td>Update if new value is smaller</td>
+<td><code>db.students.updateOne({ name: &quot;Bob&quot; }, { $min: { marks: 70 } })</code></td>
+</tr>
+<tr>
+<td><code>$max</code></td>
+<td>Update if new value is larger</td>
+<td><code>db.students.updateOne({ name: &quot;Alice&quot; }, { $max: { marks: 95 } })</code></td>
+</tr>
+<tr>
+<td><code>$currentDate</code></td>
+<td>Set current date/time</td>
+<td><code>db.students.updateOne({ name: &quot;David&quot; }, { $currentDate: { lastModified: true } })</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="7%EF%B8%8F%E2%83%A3-aggregation-operators-basic">7️⃣ <strong>Aggregation Operators (Basic)</strong></h2>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$match</code></td>
+<td>Filters docs</td>
+<td><code>db.students.aggregate([ { $match: { course: &quot;Math&quot; } } ])</code></td>
+</tr>
+<tr>
+<td><code>$group</code></td>
+<td>Groups data</td>
+<td><code>db.students.aggregate([ { $group: { _id: &quot;$course&quot;, avgMarks: { $avg: &quot;$marks&quot; } } } ])</code></td>
+</tr>
+<tr>
+<td><code>$sort</code></td>
+<td>Sort results</td>
+<td><code>db.students.aggregate([ { $sort: { marks: -1 } } ])</code></td>
+</tr>
+<tr>
+<td><code>$project</code></td>
+<td>Select fields</td>
+<td><code>db.students.aggregate([ { $project: { name: 1, marks: 1 } } ])</code></td>
+</tr>
+<tr>
+<td><code>$limit</code></td>
+<td>Limit results</td>
+<td><code>db.students.aggregate([ { $limit: 2 } ])</code></td>
+</tr>
+<tr>
+<td><code>$skip</code></td>
+<td>Skip documents</td>
+<td><code>db.students.aggregate([ { $skip: 1 } ])</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p>✅ These are the <strong>most commonly used MongoDB operators</strong>, with <strong>examples and comments</strong>.</p>
+<p>Would you like me to also prepare this in a <strong>PDF cheat sheet format</strong> (like a quick reference table)?</p>
+
+</body>
+</html>
